@@ -1,6 +1,7 @@
 .header {
   display: flex;
   align-items: center;
+  justify-content: space-between;
   height: 56px;
   padding: 0 20px;
   background-color: var(--white);
@@ -36,8 +37,80 @@
   z-index: 1;
 }
 
+.userBox {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.avatar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background-color: var(--bg-gray);
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--text-gray);
+}
+
+.userName {
+  display: none;
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  color: var(--text-gray);
+}
+
+.divider {
+  display: none;
+  width: 1px;
+  height: 36px;
+  background-color: #e0e5eb;
+}
+
+.logoutBtn {
+  display: inline-flex;
+  align-items: center;
+  border: none;
+  background: transparent;
+  padding: 0;
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  color: var(--text-gray);
+  cursor: pointer;
+}
+
+.logoutIcon {
+  display: block;
+}
+
+.logoutText {
+  display: none;
+  text-decoration: underline;
+}
+
+.logoutBtn:hover .logoutText {
+  color: var(--orange);
+}
+
 @media (min-width: 768px) {
   .header {
     padding: 0 32px;
+  }
+
+  .userBox {
+    gap: 16px;
+  }
+
+  .userName,
+  .divider,
+  .logoutText {
+    display: inline-block;
+  }
+
+  .logoutIcon {
+    display: none;
   }
 }
