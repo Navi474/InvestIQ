@@ -1,0 +1,169 @@
+.bar {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 32px;
+  padding: 32px 20px;
+}
+
+.reportsLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 15px;
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  color: rgba(82, 85, 95, 0.7);
+  text-decoration: none;
+}
+
+.reportsLink:hover {
+  color: var(--orange);
+}
+
+.balanceForm {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.label {
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  color: rgba(82, 85, 95, 0.7);
+}
+
+.controls {
+  display: flex;
+  align-items: center;
+}
+
+.inputBox {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 140px;
+  height: 44px;
+  padding: 0 14px;
+  border: 2px solid var(--white);
+  border-radius: 22px 0 0 22px;
+  background: transparent;
+}
+
+.input {
+  width: 100%;
+  border: none;
+  background: transparent;
+  font-size: 12px;
+  font-weight: 700;
+  text-align: right;
+  color: var(--black);
+  outline: none;
+}
+
+.currency {
+  margin-left: 4px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--black);
+}
+
+.confirmBtn {
+  width: 140px;
+  height: 44px;
+  border: 2px solid var(--white);
+  border-left: none;
+  border-radius: 0 22px 22px 0;
+  background: transparent;
+  font-size: 12px;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: rgba(82, 85, 95, 0.7);
+  cursor: pointer;
+}
+
+.confirmBtn:hover {
+  background-color: var(--orange);
+  border-color: var(--orange);
+  color: var(--white);
+}
+
+.tooltip {
+  position: absolute;
+  top: 56px;
+  left: 0;
+  width: 280px;
+  padding: 28px 24px;
+  border-radius: 30px;
+  background: linear-gradient(117.84deg, #1d346a 2.84%, #031634 67.28%);
+  color: var(--white);
+  z-index: 10;
+}
+
+.tooltip::before {
+  content: '';
+  position: absolute;
+  top: -10px;
+  left: 60px;
+  border-left: 10px solid transparent;
+  border-right: 10px solid transparent;
+  border-bottom: 10px solid #162b5c;
+}
+
+.tooltipTitle {
+  margin-bottom: 16px;
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+.tooltipText {
+  font-size: 12px;
+  line-height: 1.35;
+}
+
+@media (min-width: 768px) {
+  .bar {
+    flex-direction: row-reverse;
+    justify-content: space-between;
+    max-width: 704px;
+    margin: 0 auto;
+    padding: 40px 0 60px;
+  }
+
+  .balanceForm {
+    flex-direction: row;
+    gap: 20px;
+  }
+
+  .controls {
+    gap: 15px;
+  }
+
+  .inputBox {
+    width: 125px;
+    border-radius: 16px;
+  }
+
+  .confirmBtn {
+    width: 125px;
+    border-left: 2px solid var(--white);
+    border-radius: 16px;
+  }
+
+  .tooltip {
+    width: 288px;
+    left: 10px;
+  }
+}
+
+@media (min-width: 1280px) {
+  .bar {
+    max-width: 1098px;
+    padding: 40px 0 10px;
+  }
+
+  .balanceForm {
+    margin: 0 auto;
+  }
+}

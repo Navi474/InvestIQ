@@ -31,6 +31,11 @@ export const registerUser = createAsyncThunk(
 )
 
 export const logoutUser = createAsyncThunk('auth/logout', async () => {
-  await api.post('/auth/logout')
+  try {
+    await api.post('/auth/logout')
+  } catch {
+    setAuthToken(null)
+    return
+  }
   setAuthToken(null)
 })
