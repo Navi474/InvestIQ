@@ -39,7 +39,6 @@ export function BalanceBar() {
               </div>
             )}
           </div>
-
           <button type="submit" className={styles.confirmBtn}>Підтвердити</button>
         </div>
       </form>
