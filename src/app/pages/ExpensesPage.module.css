@@ -56,7 +56,7 @@
 
 .entryForm {
   display: grid;
-  grid-template-columns: 104px minmax(0, 1fr) minmax(150px, 186px) minmax(100px, 124px) repeat(2, minmax(100px, 125px));
+  grid-template-columns: 124px minmax(0, 1fr) minmax(150px, 186px) minmax(100px, 124px) repeat(2, minmax(100px, 125px));
   gap: 15px;
   align-items: center;
 }
@@ -373,5 +373,40 @@ tbody {
   .clearButton {
     grid-column: auto;
   }
+}
+
+.dateInput {
+  width: 100%;
+  height: 44px;
+  border: none;
+  background: transparent;
+  color: var(--text-gray);
+  font-size: 12px;
+  font-weight: 700;
+  outline: none;
+}
+
+.incomeAmount {
+  color: #407946;
+  font-weight: 700;
+}
+
+.formError {
+  margin-top: 8px;
+  font-size: 12px;
+  color: var(--red);
+}
+
+.emptyCell {
+  text-align: center;
+  color: var(--placeholder);
+  padding: 24px 0;
+}
+
+.emptySummary {
+  padding: 20px;
+  text-align: center;
+  font-size: 12px;
+  color: var(--placeholder);
 }
 

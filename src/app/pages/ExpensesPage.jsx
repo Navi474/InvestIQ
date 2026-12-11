@@ -1,118 +1,114 @@
-import { useState } from "react";
-import CategoryNav from "../components/CategoryNav";
-import { CategorySelect } from "../../entities/category";
-import styles from "./ExpensesPage.module.css";
-import DeleteIcon from "@mui/icons-material/Delete";
-
-const transactions = [
-  // ВАЙБКОД КОНСТАНТА
-  {
-    date: "05.09.2019",
-    description: "Метро",
-    category: "Транспорт",
-    amount: "- 30.00 грн.",
-  },
-  {
-    date: "05.09.2019",
-    description: "Банани",
-    category: "Продукти",
-    amount: "- 50.00 грн.",
-  },
-  {
-    date: "04.09.2019",
-    description: "Кава",
-    category: "Кафе та ресторани",
-    amount: "- 65.00 грн.",
-  },
-  {
-    date: "04.09.2019",
-    description: "Таксі",
-    category: "Транспорт",
-    amount: "- 120.00 грн.",
-  },
-  {
-    date: "03.09.2019",
-    description: "Обід",
-    category: "Кафе та ресторани",
-    amount: "- 145.00 грн.",
-  },
-  {
-    date: "03.09.2019",
-    description: "Молоко та хліб",
-    category: "Продукти",
-    amount: "- 82.50 грн.",
-  },
-  {
-    date: "02.09.2019",
-    description: "Кіно",
-    category: "Розваги",
-    amount: "- 220.00 грн.",
-  },
-  {
-    date: "02.09.2019",
-    description: "Аптека",
-    category: "Здоров’я",
-    amount: "- 176.00 грн.",
-  },
-  {
-    date: "01.09.2019",
-    description: "Мобільний зв’язок",
-    category: "Комунальні та зв’язок",
-    amount: "- 150.00 грн.",
-  },
-];
-
-const summary = [
-  // ВАЙБКОД КОНСТАНТА
-  ["грудень", "8 750.00"],
-  ["листопад", "10 000.00"],
-  ["жовтень", "30 000.00"],
-  ["вересень", "30 000.00"],
-  ["серпень", "20 000.00"],
-  ["липень", "15 000.00"],
-  ["червень", "18 000.00"],
-  ["травень", "12 450.00"],
-  ["квітень", "9 800.00"],
-  ["березень", "14 200.00"],
-];
+import { useEffect, useState } from 'react'
+import { useDispatch, useSelector } from 'react-redux'
+import DeleteIcon from '@mui/icons-material/Delete'
+import CategoryNav from '../components/CategoryNav'
+import { CategorySelect, fetchCategories, selectAllCategories } from '../../entities/category'
+import {
+  addTransaction,
+  deleteTransaction,
+  fetchStats,
+  fetchTransactions,
+  selectMonthlySummaryByType,
+  selectTransactionsByType,
+} from '../../entities/transaction'
+import { DeleteModal } from '../../features/delete-transaction'
+import { formatDate, formatMoney, formatMonthName, getTodayDate } from '../../shared/lib'
+import styles from './ExpensesPage.module.css'
 
 export default function ExpensesPage() {
-  const [category, setCategory] = useState("");
-  // тут треба буде данні з бекенду підставляти, а не константи
+  const [date, setDate] = useState(getTodayDate())
+  const [description, setDescription] = useState('')
+  const [category, setCategory] = useState('')
+  const [amount, setAmount] = useState('')
+  const [formError, setFormError] = useState('')
+  const [deleteId, setDeleteId] = useState(null)
+
+  const dispatch = useDispatch()
+  const items = useSelector((state) => selectTransactionsByType(state, 'expense'))
+  const summary = useSelector((state) => selectMonthlySummaryByType(state, 'expense'))
+  const categories = useSelector(selectAllCategories)
+
+  useEffect(() => {
+    dispatch(fetchTransactions())
+    dispatch(fetchStats())
+    if (categories.length === 0) {
+      dispatch(fetchCategories())
+    }
+  }, [categories.length, dispatch])
+
+  function getCategoryLabel(categoryId) {
+    const found = categories.find((item) => item.id === categoryId)
+    return found ? found.label : categoryId
+  }
+
+  async function handleSubmit(e) {
+    e.preventDefault()
+    const num = Number(amount.replace(',', '.'))
+
+    if (!description.trim() || !category || isNaN(num) || num <= 0) {
+      setFormError('Заповніть опис, категорію та суму')
+      return
+    }
+
+    setFormError('')
+    const result = await dispatch(
+      addTransaction({
+        type: 'expense',
+        description: description.trim(),
+        category,
+        amount: num,
+        date,
+      })
+    )
+
+    if (!result.error) {
+      setDescription('')
+      setCategory('')
+      setAmount('')
+      dispatch(fetchStats())
+    }
+  }
+
+  function handleClear() {
+    setDescription('')
+    setCategory('')
+    setAmount('')
+    setFormError('')
+  }
+
+  async function handleConfirmDelete() {
+    await dispatch(deleteTransaction(deleteId))
+    setDeleteId(null)
+    dispatch(fetchStats())
+  }
+
   return (
-    <section className={styles.page} aria-labelledby="page-title">
-      <h1 className={styles.visuallyHidden} id="page-title">
-        Витрати
-      </h1>
+    <section className={styles.page}>
+      <h1 className={styles.visuallyHidden}>Витрати</h1>
       <CategoryNav />
 
       <div className={styles.workspace}>
-        <form
-          className={styles.entryForm}
-          onSubmit={(event) => event.preventDefault()}
-        >
-          <time className={styles.date} dateTime="2019-09-05">
-            05.09.2019
-          </time>
+        <form className={styles.entryForm} onSubmit={handleSubmit}>
+          <input type="date" className={styles.dateInput} value={date} onChange={(e) => setDate(e.target.value)} />
           <input
             className={styles.description}
-            aria-label="Опис товару"
             placeholder="Опис товару..."
+            value={description}
+            onChange={(e) => setDescription(e.target.value)}
           />
           <CategorySelect type="expense" value={category} onChange={setCategory} />
           <input
             className={styles.amount}
-            aria-label="Сума"
             placeholder="0,00"
             inputMode="decimal"
+            value={amount}
+            onChange={(e) => setAmount(e.target.value)}
           />
-          <button className={styles.addButton} type="submit">
-            ВВЕСТИ
-          </button>
-          <button className={styles.clearButton} type="reset" onClick={() => setCategory("")}>
-            Очистити
-          </button>
+          <button className={styles.addButton} type="submit">ВВЕСТИ</button>
+          <button className={styles.clearButton} type="button" onClick={handleClear}>Очистити</button>
         </form>
+
+        {formError && <p className={styles.formError}>{formError}</p>}
 
         <div className={styles.contentGrid}>
           <div className={styles.transactions}>
@@ -124,49 +120,53 @@ export default function ExpensesPage() {
                     <th>Опис</th>
                     <th>Категорія</th>
                     <th>Сума</th>
-                    <th aria-label="Дії"></th>
+                    <th></th>
                   </tr>
                 </thead>
                 <tbody>
-                  {transactions.map((transaction) => (
-                    <tr key={`${transaction.date}-${transaction.description}`}>
-                      {/*Вайбкожена мапка, бере з масиву елементи і відмальовує в таблиці (tr) */}
-                      <td>{transaction.date}</td>
-                      <td>{transaction.description}</td>
-                      <td>{transaction.category}</td>
-                      <td className={styles.expenseAmount}>
-                        {transaction.amount}
-                      </td>
-                      <td className={styles.deleteCell}>
-                        <button
-                          className={styles.deleteButton}
-                          type="button"
-                          aria-label={`Видалити транзакцію: ${transaction.description}`}>
-                          <DeleteIcon aria-hidden="true" />
-                        </button>
-                      </td>
+                  {items.length === 0 ? (
+                    <tr>
+                      <td colSpan="5" className={styles.emptyCell}>Витрат поки немає</td>
                     </tr>
-                  ))}
+                  ) : (
+                    items.map((item) => (
+                      <tr key={item.id}>
+                        <td>{formatDate(item.date)}</td>
+                        <td>{item.description}</td>
+                        <td>{getCategoryLabel(item.category)}</td>
+                        <td className={styles.expenseAmount}>- {formatMoney(item.amount)} грн.</td>
+                        <td className={styles.deleteCell}>
+                          <button type="button" className={styles.deleteButton} onClick={() => setDeleteId(item.id)}>
+                            <DeleteIcon />
+                          </button>
+                        </td>
+                      </tr>
+                    ))
+                  )}
                 </tbody>
               </table>
             </div>
           </div>
 
-          <aside className={styles.summary} aria-label="Зведення витрат">
-            {" "}
-            {/*Семантичний елемент для побічного контексту*/}
+          <aside className={styles.summary}>
             <h2>ЗВЕДЕННЯ</h2>
-            <ul>
-              {summary.map(([month, amount]) => (
-                <li key={month}>
-                  <span>{month}</span>
-                  <span>{amount}</span>
-                </li>
-              ))}
-            </ul>
+            {summary.length === 0 ? (
+              <p className={styles.emptySummary}>Немає даних</p>
+            ) : (
+              <ul>
+                {summary.map((item) => (
+                  <li key={item.month}>
+                    <span>{formatMonthName(item.month)}</span>
+                    <span>{formatMoney(item.amount)}</span>
+                  </li>
+                ))}
+              </ul>
+            )}
           </aside>
         </div>
       </div>
+
+      {deleteId && <DeleteModal onConfirm={handleConfirmDelete} onCancel={() => setDeleteId(null)} />}
     </section>
-  );
+  )
 }
