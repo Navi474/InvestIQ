@@ -1,4 +1,6 @@
+import { useState } from "react";
 import CategoryNav from "../components/CategoryNav";
+import { CategorySelect } from "../../entities/category";
 import styles from "./ExpensesPage.module.css";
 import DeleteIcon from "@mui/icons-material/Delete";
 
@@ -75,6 +77,7 @@ const summary = [
 ];
 
 export default function ExpensesPage() {
+  const [category, setCategory] = useState("");
   // тут треба буде данні з бекенду підставляти, а не константи
   return (
     <section className={styles.page} aria-labelledby="page-title">
@@ -96,6 +99,7 @@ export default function ExpensesPage() {
             aria-label="Опис товару"
             placeholder="Опис товару..."
           />
+          <CategorySelect type="expense" value={category} onChange={setCategory} />
           <input
             className={styles.amount}
             aria-label="Сума"
@@ -105,7 +109,7 @@ export default function ExpensesPage() {
           <button className={styles.addButton} type="submit">
             ВВЕСТИ
           </button>
-          <button className={styles.clearButton} type="reset">
+          <button className={styles.clearButton} type="reset" onClick={() => setCategory("")}>
             Очистити
           </button>
         </form>
