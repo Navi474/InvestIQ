@@ -7,22 +7,14 @@ import styles from './BalanceBar.module.css'
 
 export function BalanceBar() {
   const balance = useSelector((state) => state.balance.amount)
-  const [draft, setDraft] = useState(null)
+  const [value, setValue] = useState(balance ? String(balance) : '')
   const dispatch = useDispatch()
-
-  let value = ''
-  if (draft !== null) {
-    value = draft
-  } else if (balance) {
-    value = String(balance)
-  }
 
   function handleSubmit(e) {
     e.preventDefault()
     const num = Number(value)
     if (isNaN(num) || num < 0) return
     dispatch(setBalance(num))
-    setDraft(null)
   }
 
   return (
@@ -37,7 +29,7 @@ export function BalanceBar() {
 
         <div className={styles.controls}>
           <div className={styles.inputBox}>
-            <input type="number" min="0" step="0.01" placeholder="00.00" className={styles.input} value={value} onChange={(e) => setDraft(e.target.value)} />
+            <input type="number" min="0" step="0.01" placeholder="00.00" className={styles.input} value={value} onChange={(e) => setValue(e.target.value)} />
             <span className={styles.currency}>UAH</span>
 
             {balance === 0 && (
