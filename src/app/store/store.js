@@ -4,6 +4,8 @@ import storage from 'redux-persist/es/storage'
 import { authReducer } from '../../features/auth-by-email'
 import { balanceReducer } from '../../entities/balance'
 import { categoryReducer } from '../../entities/category'
+import { transactionReducer } from '../../features/add-transaction/addTransactionSlice.jsx'
+import { deleteTransactionReducer } from '../../features/delete-transaction/deleteTransactionSlice.jsx'
 
 const persistConfig = {
   key: 'auth',
@@ -25,6 +27,8 @@ export const store = configureStore({
     // БАЛАНС 
     balance: persistReducer(balancePersistConfig, balanceReducer),
     categories: categoryReducer,
+    transactions: transactionReducer,
+    deleteTransaction: deleteTransactionReducer,
   },
   middleware: (getDefaultMiddleware) =>
     getDefaultMiddleware({
