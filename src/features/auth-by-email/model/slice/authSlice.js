@@ -16,6 +16,11 @@ const authSlice = createSlice({
       state.user = action.payload.user
       state.accessToken = action.payload.accessToken
     },
+    clearSession(state) {
+      state.user = null
+      state.accessToken = null
+      state.error = null
+    },
     clearError(state) {
       state.error = null
     },
@@ -56,5 +61,5 @@ const authSlice = createSlice({
   },
 })
 
-export const { setSession, clearError } = authSlice.actions
+export const { setSession, clearSession, clearError } = authSlice.actions
 export const authReducer = authSlice.reducer

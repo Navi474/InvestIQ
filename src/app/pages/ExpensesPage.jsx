@@ -15,20 +15,9 @@ import {
   selectDeleteTransactionError,
   selectDeleteTransactionStatus,
 } from '../../features/delete-transaction/deleteTransactionSlice.jsx'
+import { DeleteModal } from '../../features/delete-transaction'
+import { MonthlySummary } from '../../widgets/monthly-summary'
 import styles from './ExpensesPage.module.css'
-
-const summary = [
-  ['Січень', '8 750.00'],
-  ['Лютий', '10 000.00'],
-  ['Березень', '30 000.00'],
-  ['Квітень', '30 000.00'],
-  ['Травень', '20 000.00'],
-  ['Червень', '15 000.00'],
-  ['Липень', '18 000.00'],
-  ['Серпень', '12 450.00'],
-  ['Вересень', '9 800.00'],
-  ['Жовтень', '14 200.00'],
-]
 
 export default function ExpensesPage() {
   const dispatch = useDispatch()
@@ -41,6 +30,7 @@ export default function ExpensesPage() {
   const [category, setCategory] = useState('')
   const [description, setDescription] = useState('')
   const [amount, setAmount] = useState('')
+  const [deleteId, setDeleteId] = useState(null)
 
   useEffect(() => {
     dispatch(fetchTransactions('expense'))
@@ -144,7 +134,7 @@ export default function ExpensesPage() {
                           type="button"
                           aria-label={`Видалити транзакцію: ${transaction.description || transaction.category}`}
                           disabled={deleteStatus === 'loading'}
-                          onClick={() => dispatch(deleteTransaction(transaction.id))}
+                          onClick={() => setDeleteId(transaction.id)}
                         >
                           <DeleteIcon aria-hidden="true" />
                         </button>
@@ -159,16 +149,19 @@ export default function ExpensesPage() {
             </div>
           </div>
 
-          <aside className={styles.summary} aria-label="Статистика витрат">
-            <h2>Статистика</h2>
-            <ul>
-              {summary.map(([month, value]) => (
-                <li key={month}><span>{month}</span><span>{value}</span></li>
-              ))}
-            </ul>
-          </aside>
+          <MonthlySummary type="expense" transactionsCount={transactions.length} className={styles.summary} />
         </div>
       </div>
+
+      {deleteId && (
+        <DeleteModal
+          onConfirm={() => {
+            dispatch(deleteTransaction(deleteId))
+            setDeleteId(null)
+          }}
+          onCancel={() => setDeleteId(null)}
+        />
+      )}
     </section>
   )
 }

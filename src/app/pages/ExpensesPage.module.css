@@ -274,6 +274,11 @@ tbody {
   font-weight: 700;
 }
 
+.incomeAmount {
+  color: #407946;
+  font-weight: 700;
+}
+
 .summary {
   overflow: hidden;
   border-radius: 16px;

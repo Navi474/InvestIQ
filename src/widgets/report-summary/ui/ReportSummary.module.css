@@ -1,0 +1,165 @@
+.wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+}
+
+.topRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.backLink {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: rgba(82, 85, 95, 0.7);
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  text-decoration: none;
+}
+
+.backLink:hover {
+  color: var(--orange);
+}
+
+.arrow {
+  color: var(--orange);
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.backText {
+  font-weight: 400;
+}
+
+.balanceBox {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.balanceLabel {
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  color: rgba(82, 85, 95, 0.7);
+}
+
+.balanceValue {
+  min-width: 125px;
+  height: 44px;
+  padding: 0 20px;
+  border: 2px solid var(--white);
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: var(--black);
+}
+
+.periodBox {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+}
+
+.periodLabel {
+  font-size: 12px;
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  color: rgba(82, 85, 95, 0.7);
+}
+
+.periodControls {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.navBtn {
+  background: none;
+  border: none;
+  color: var(--orange);
+  font-size: 20px;
+  font-weight: 700;
+  cursor: pointer;
+  padding: 0 6px;
+}
+
+.periodText {
+  min-width: 120px;
+  text-align: center;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--black);
+}
+
+.summaryCard {
+  background: var(--white);
+  border-radius: 30px;
+  box-shadow: var(--card-shadow);
+  padding: 15px 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+}
+
+.summaryItem {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.summaryLabel {
+  color: var(--text-gray);
+}
+
+.expenseValue {
+  color: #e53935;
+}
+
+.incomeValue {
+  color: #407946;
+}
+
+.divider {
+  width: 1px;
+  height: 36px;
+  background: #e0e5eb;
+}
+
+@media (max-width: 768px) {
+  .topRow {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .backLink {
+    align-self: flex-start;
+  }
+
+  .summaryCard {
+    padding: 20px 16px;
+    gap: 16px;
+  }
+
+  .summaryItem {
+    flex-direction: column;
+    gap: 6px;
+    text-align: center;
+  }
+}

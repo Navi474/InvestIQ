@@ -1,0 +1,130 @@
+.card {
+  background: var(--white);
+  border-radius: 30px;
+  box-shadow: var(--card-shadow);
+  padding: 20px 30px 30px;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+  margin-bottom: 24px;
+}
+
+.navBtn {
+  background: none;
+  border: none;
+  color: var(--orange);
+  font-size: 20px;
+  font-weight: 700;
+  cursor: pointer;
+  padding: 0 6px;
+}
+
+.title {
+  min-width: 96px;
+  text-align: center;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: var(--black);
+}
+
+.empty {
+  text-align: center;
+  color: var(--text-gray);
+  font-size: 14px;
+  padding: 20px 0;
+}
+
+.grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 20px 30px;
+}
+
+.item {
+  width: 96px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 6px;
+  color: var(--text-gray);
+}
+
+.amount {
+  font-size: 14px;
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  color: var(--text-gray);
+}
+
+.iconBox {
+  position: relative;
+  width: 59px;
+  height: 56px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #071f41;
+}
+
+.iconBox::before {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 59px;
+  height: 46px;
+  border-radius: 20px;
+  background: var(--bg-gray);
+}
+
+.iconBox svg {
+  position: relative;
+  z-index: 1;
+  width: 56px;
+  height: 56px;
+}
+
+.active .iconBox {
+  color: var(--orange);
+}
+
+.active .iconBox::before {
+  background: #ffdac0;
+}
+
+.name {
+  font-size: 12px;
+  font-weight: 400;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  text-align: center;
+  color: var(--text-gray);
+  line-height: 1.2;
+}
+
+@media (max-width: 768px) {
+  .card {
+    padding: 20px 16px;
+  }
+
+  .grid {
+    gap: 16px 12px;
+  }
+
+  .item {
+    width: 84px;
+  }
+}
