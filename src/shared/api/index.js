@@ -1,1 +1,1 @@
-export { api, setAuthToken } from './api'
+export { api, setAuthToken, setupAuthInterceptor } from './api'
